@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vscode/
+
+# Node / Angular
+node_modules/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+*.sln.docstates
+.idea/
+*.swp

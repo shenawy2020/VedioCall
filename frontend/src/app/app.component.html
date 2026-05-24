@@ -1,0 +1,63 @@
+<div class="app-root">
+  <!-- Loading State -->
+  <div *ngIf="currentView === 'loading'" class="loading-screen">
+    <div class="spinner"></div>
+    <p *ngIf="!error">Loading video call...</p>
+    <div *ngIf="error" class="error-box">
+      <h3>Error</h3>
+      <p>{{ error }}</p>
+      <button (click)="onReturnFromEnd()">Close</button>
+    </div>
+  </div>
+
+  <!-- Waiting Room -->
+  <app-waiting-room
+    *ngIf="currentView === 'waiting'"
+    [callSessionId]="callSessionId"
+    [doctorName]="doctorName"
+    [patientName]="patientName"
+    [status]="status"
+    [participantType]="participantType"
+    [reason]="reason"
+    (joinCall)="onJoinFromWaiting()"
+    (cancelCall)="onCancelFromWaiting()"
+  ></app-waiting-room>
+
+  <!-- Active Call -->
+  <div class="call-wrapper" *ngIf="currentView === 'call'">
+    <app-video-call
+      [callSessionId]="callSessionId"
+      [roomId]="roomId"
+      [participantType]="participantType"
+      [participantId]="participantId"
+      [displayName]="displayName"
+      [remoteDisplayName]="remoteDisplayName"
+      [videoProviderToken]="videoProviderToken"
+      (endCall)="onEndCall($event)"
+      (callDuration)="onCallDuration($event)"
+      (startRecording)="onStartRecording($event)"
+      (stopRecordingEvent)="onStopRecording()"
+    ></app-video-call>
+
+    <app-chat-panel
+      [callSessionId]="callSessionId"
+      [participantId]="participantId"
+      [participantType]="participantType"
+      [displayName]="displayName"
+      [messages]="chatMessages"
+      [isOpen]="isChatOpen"
+      (sendMessage)="onSendChatMessage($event)"
+      (togglePanel)="onToggleChat()"
+    ></app-chat-panel>
+  </div>
+
+  <!-- Call Ended -->
+  <app-call-end
+    *ngIf="currentView === 'end'"
+    [durationInSeconds]="callDurationSeconds"
+    [endReason]="endReason"
+    [callSessionId]="callSessionId"
+    [participantType]="participantType"
+    (returnBack)="onReturnFromEnd()"
+  ></app-call-end>
+</div>

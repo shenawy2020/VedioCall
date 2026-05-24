@@ -1,0 +1,108 @@
+<div class="call-container">
+  <div class="call-header">
+    <div class="call-info">
+      <span class="participant-name">{{ remoteDisplayName }}</span>
+      <span class="call-duration">{{ formattedDuration }}</span>
+      <span class="recording-indicator" *ngIf="isRecording">
+        <span class="rec-dot"></span> REC {{ isRecordingAudio ? '(Audio)' : isRecordingVideo ? '(Video)' : '' }}
+      </span>
+      <span class="connection-indicator" [ngClass]="connectionQuality">
+        <span class="dot"></span>
+        {{ connectionQuality === 'good' ? 'Good' : connectionQuality === 'fair' ? 'Fair' : 'Poor' }}
+      </span>
+    </div>
+    <div class="session-id">{{ callSessionId }}</div>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-wrapper remote-video">
+      <video
+        *ngIf="hasRemoteStream; else noRemote"
+        #remoteVideo
+        autoplay
+        playsinline
+        class="video-element"
+      ></video>
+      <ng-template #noRemote>
+        <div class="no-video-placeholder">
+          <div class="placeholder-avatar">P</div>
+          <p>{{ remoteDisplayName || 'Remote participant' }}</p>
+          <p class="sub-text">Waiting for video...</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="video-wrapper local-video">
+      <video
+        *ngIf="localStream"
+        #localVideo
+        muted
+        autoplay
+        playsinline
+        class="video-element"
+      ></video>
+      <div class="local-label">You</div>
+    </div>
+  </div>
+
+  <div class="call-controls">
+    <button
+      class="control-btn"
+      [class.active]="isMuted"
+      (click)="toggleMute()"
+      title="Mute"
+    >
+      <span class="icon">{{ isMuted ? '🔇' : '🎤' }}</span>
+      <span class="label">Mute</span>
+    </button>
+
+    <button
+      class="control-btn"
+      [class.active]="isCameraOff"
+      (click)="toggleCamera()"
+      title="Camera"
+    >
+      <span class="icon">{{ isCameraOff ? '📷' : '📹' }}</span>
+      <span class="label">Camera</span>
+    </button>
+
+    <button
+      class="control-btn"
+      [class.active]="isScreenSharing"
+      (click)="toggleScreenShare()"
+      title="Share Screen"
+    >
+      <span class="icon">🖥️</span>
+      <span class="label">Share</span>
+    </button>
+
+    <button
+      class="control-btn"
+      [class.active]="isRecordingAudio"
+      (click)="toggleRecording('Audio')"
+      title="Record Audio"
+    >
+      <span class="icon">🎙️</span>
+      <span class="label">Audio Rec</span>
+    </button>
+
+    <button
+      class="control-btn"
+      [class.active]="isRecordingVideo"
+      (click)="toggleRecording('Video')"
+      title="Record Video"
+    >
+      <span class="icon">{{ isRecordingVideo ? '⏺️' : '⏺️' }}</span>
+      <span class="label">Video Rec</span>
+    </button>
+
+    <button
+      class="control-btn end-call-btn"
+      (click)="onEndCall()"
+      title="End Call"
+    >
+      <span class="icon">📞</span>
+      <span class="label">End</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY src/MCCVideoCall.API/MCCVideoCall.API.csproj .
+RUN dotnet restore
+COPY src/MCCVideoCall.API/ .
+RUN dotnet publish -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app/logs
+COPY --from=build /app/publish .
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 CMD curl -f http://localhost:80/health || exit 1
+EXPOSE 80
+ENTRYPOINT ["dotnet", "MCCVideoCall.API.dll"]

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      VideoCall__Provider: mock
+      VideoCall__TokenExpiryMinutes: "60"
+      VideoCall__SessionExpiryMinutes: "60"
+      Cors__AllowedOrigins: "*"
+    volumes:
+      - ../src/MCCVideoCall.API:/src:ro
+
+  frontend:
+    build:
+      dockerfile: docker/Dockerfile.frontend
+    environment:
+      API_URL: http://backend:80

@@ -1,0 +1,45 @@
+<div class="waiting-room-container">
+  <div class="waiting-room-card">
+    <div class="header">
+      <h2>Video Call</h2>
+      <span class="session-badge">{{ callSessionId }}</span>
+    </div>
+
+    <div class="participants-info">
+      <div class="participant doctor">
+        <div class="avatar doctor-avatar">D</div>
+        <div class="name">{{ doctorName || 'Doctor' }}</div>
+      </div>
+
+      <div class="connection-icon">
+        <div class="pulse-ring"></div>
+        <i class="video-icon">📹</i>
+      </div>
+
+      <div class="participant patient">
+        <div class="avatar patient-avatar">P</div>
+        <div class="name">{{ patientName || 'Patient' }}</div>
+      </div>
+    </div>
+
+    <div class="status-section">
+      <div class="status-badge" [ngClass]="status.toLowerCase()">
+        {{ status }}
+      </div>
+      <p class="waiting-message">{{ waitingMessage }}</p>
+    </div>
+
+    <div class="reason" *ngIf="reason">
+      <strong>Reason:</strong> {{ reason }}
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="onJoinClick()" [disabled]="!canJoin()">
+        <span>Start Call</span>
+      </button>
+      <button class="btn btn-danger" (click)="onCancelClick()">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

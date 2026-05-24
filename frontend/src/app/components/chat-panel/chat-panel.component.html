@@ -1,0 +1,53 @@
+<div class="chat-panel" [class.open]="isOpen">
+  <div class="chat-toggle-btn" (click)="togglePanel.emit()">
+    <span class="chat-icon">💬</span>
+    <span class="chat-label">Chat</span>
+    <span class="unread-badge" *ngIf="getUnreadCount() > 0">{{ getUnreadCount() }}</span>
+  </div>
+
+  <div class="chat-body" *ngIf="isOpen">
+    <div class="chat-header">
+      <span>Chat</span>
+      <button class="close-btn" (click)="togglePanel.emit()">✕</button>
+    </div>
+
+    <div class="message-list" #messageList>
+      <div *ngIf="messages.length === 0" class="empty-chat">
+        No messages yet. Start the conversation!
+      </div>
+
+      <div
+        *ngFor="let msg of messages; trackBy: trackById"
+        class="message-item"
+        [class.my-message]="isMyMessage(msg)"
+        [class.system-message]="msg.messageType === 'System'"
+      >
+        <div class="message-sender" *ngIf="!isMyMessage(msg) && msg.messageType !== 'System'">
+          {{ msg.senderName || msg.senderType }}
+        </div>
+        <div class="message-bubble">
+          <div class="message-text">{{ msg.message }}</div>
+          <div class="message-attachment" *ngIf="msg.attachmentUrl">
+            <a [href]="msg.attachmentUrl" target="_blank">{{ msg.attachmentName || 'Attachment' }}</a>
+          </div>
+          <div class="message-time">{{ msg.sentAt | date:'shortTime' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-input-area">
+      <input
+        type="text"
+        #messageInput
+        [(ngModel)]="newMessage"
+        (keypress)="onKeyPress($event)"
+        placeholder="Type a message..."
+        maxlength="4000"
+        class="message-input"
+      />
+      <button class="send-btn" (click)="onSend()" [disabled]="!newMessage.trim()">
+        ➤
+      </button>
+    </div>
+  </div>
+</div>
